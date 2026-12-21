@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Encuesta para odontólogos | Soluciones Dentales ARF</title>
-<meta name="description" content="Sos odontólogo/a en Tucumán y trabajás con laboratorio dental. Contanos cómo te va en 5 preguntas: tarda un minuto.">
+<title>Buscamos odontólogo/a en Tucumán | Soluciones Dentales ARF</title>
+<meta name="description" content="Buscamos odontólogo/a con matrícula y días disponibles en San Miguel de Tucumán. Postulate en 2 minutos.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#1A0430">
-<meta property="og:title" content="Odontólogos: 5 preguntas sobre tu laboratorio dental">
-<meta property="og:description" content="Tarda un minuto. San Miguel de Tucumán.">
+<meta property="og:title" content="Buscamos odontólogo/a en San Miguel de Tucumán">
+<meta property="og:description" content="Contanos tu disponibilidad y te escribimos por WhatsApp. Tarda 2 minutos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/arf.css">
-<!-- Meta Pixel (mismo de las landings): mide la visita y el envio de la encuesta -->
+<!-- Meta Pixel (mismo de las landings): mide la visita y el envio de la postulacion -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -24,7 +24,7 @@ fbq('track','PageView');
 </script>
 
 <style>
-/* encuesta a odontólogos (nov 2026) */
+/* postulación de odontólogos (dic 2026) */
 .ez{max-width:620px;margin:0 auto;padding:22px 16px 60px}
 .ez-hero{background:var(--g-deep);color:#fff;border-radius:24px;padding:26px 22px;margin-bottom:18px;box-shadow:var(--sh-md)}
 .ez-hero .eyebrow{color:var(--gold);margin-bottom:8px}
@@ -46,10 +46,15 @@ fbq('track','PageView');
 .op input:checked+span{border-color:var(--violet);background:var(--soft);font-weight:600}
 .op input:checked+span::before{background:var(--violet);border-color:var(--violet);box-shadow:inset 0 0 0 3px #fff}
 .op input:focus-visible+span{outline:2px solid var(--violet);outline-offset:2px}
-.contacto{display:none}
-.contacto.on{display:block}
-.contacto input{width:100%;border:1px solid #DCCBEF;border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;color:var(--text);background:#fff;margin-top:8px}
-.contacto input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,31,214,.12)}
+.oculto{display:none}
+.campo input{width:100%;border:1px solid #DCCBEF;border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;color:var(--text);background:#fff;margin-top:8px}
+.campo input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,31,214,.12)}
+.campo{display:block;clear:both;font-size:.9rem;font-weight:600;padding-top:12px}
+.dia{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.dia>b{font-weight:600;font-size:.97rem}
+.dia .op span{min-height:44px;padding:8px 12px;font-size:.92rem;gap:8px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--muted);cursor:pointer;margin:4px 4px 12px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--violet);flex-shrink:0}
 .hp{position:absolute;left:-9999px}
 .err{display:none;background:#FFF0F3;color:#B4123C;border:1px solid #FFC9D5;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:6px 0 12px}
 .err.on{display:block}
@@ -70,90 +75,116 @@ fbq('track','PageView');
 
 <main class="ez">
   <header class="ez-hero">
-    <span class="eyebrow">Para odontólogos · Tucumán</span>
-    <h1>5 preguntas sobre tu <span class="it">laboratorio dental</span></h1>
-    <p>Estamos armando un servicio de laboratorio pensado para consultorios: entrega en fecha y seguimiento de cada trabajo. Antes de lanzarlo queremos escucharte.</p>
-    <p class="tiempo">Tarda 1 minuto · Todo es para tocar</p>
+    <span class="eyebrow">San Miguel de Tucumán</span>
+    <h1>Buscamos <span class="it">odontólogo/a</span></h1>
+    <p>Si tenés matrícula y días disponibles, contanos tu situación y te escribimos por WhatsApp.</p>
+    <p class="tiempo">Tarda 2 minutos</p>
   </header>
 
   <form id="f" novalidate>
-    <fieldset class="q" data-k="trabajos">
-      <legend class="ql"><b class="n">1</b>¿Qué trabajos le mandás más al laboratorio?</legend>
+    <fieldset class="q" data-k="trabaja">
+      <legend class="ql"><b class="n">1</b>¿Estás trabajando actualmente como odontólogo/a?</legend>
+      <div class="ops"><label class="op"><input type="radio" name="trabaja" value="si"><span>Sí</span></label><label class="op"><input type="radio" name="trabaja" value="no"><span>No</span></label></div>
+    </fieldset>
+    <fieldset class="q oculto" data-k="sin_atender" id="q-sin">
+      <legend class="ql">¿Hace cuánto que no atendés?</legend>
+      <div class="ops"><label class="op"><input type="radio" name="sin_atender" value="recien_recibido"><span>Me recibí hace poco, todavía no empecé</span></label><label class="op"><input type="radio" name="sin_atender" value="menos_6"><span>Menos de 6 meses</span></label><label class="op"><input type="radio" name="sin_atender" value="mas_6"><span>Más de 6 meses</span></label></div>
+    </fieldset>
+    <fieldset class="q" data-k="donde_atiende">
+      <legend class="ql"><b class="n">2</b>¿Dónde atendés hoy?</legend>
+      <span class="ayuda">Si es más de uno, el principal.</span>
+      <div class="ops"><label class="op"><input type="radio" name="donde_atiende" value="ninguno"><span>En ningún lado</span></label><label class="op"><input type="radio" name="donde_atiende" value="propio"><span>Consultorio propio</span></label><label class="op"><input type="radio" name="donde_atiende" value="clinica"><span>Clínica o policonsultorio</span></label><label class="op"><input type="radio" name="donde_atiende" value="publico"><span>Hospital, CAPS u obra social</span></label></div>
+    </fieldset>
+    <fieldset class="q" data-k="dias_atiende">
+      <legend class="ql"><b class="n">3</b>¿Cuántos días por semana atendés hoy?</legend>
+      <div class="ops"><label class="op"><input type="radio" name="dias_atiende" value="0"><span>Ninguno</span></label><label class="op"><input type="radio" name="dias_atiende" value="1_2"><span>1 o 2</span></label><label class="op"><input type="radio" name="dias_atiende" value="3_4"><span>3 o 4</span></label><label class="op"><input type="radio" name="dias_atiende" value="5_mas"><span>5 o más</span></label></div>
+    </fieldset>
+    <fieldset class="q" data-k="disponibilidad">
+      <legend class="ql"><b class="n">4</b>¿Qué días tenés disponibles?</legend>
+      <span class="ayuda">Marcá todos los que puedas.</span>
+      <div class="ops"><div class="dia"><b>Lunes</b><label class="op"><input type="checkbox" name="disponibilidad" value="lunes_manana" aria-label="Lunes mañana"><span>Mañana</span></label><label class="op"><input type="checkbox" name="disponibilidad" value="lunes_tarde" aria-label="Lunes tarde"><span>Tarde</span></label></div><div class="dia"><b>Martes</b><label class="op"><input type="checkbox" name="disponibilidad" value="martes_manana" aria-label="Martes mañana"><span>Mañana</span></label><label class="op"><input type="checkbox" name="disponibilidad" value="martes_tarde" aria-label="Martes tarde"><span>Tarde</span></label></div><div class="dia"><b>Miércoles</b><label class="op"><input type="checkbox" name="disponibilidad" value="miercoles_manana" aria-label="Miércoles mañana"><span>Mañana</span></label><label class="op"><input type="checkbox" name="disponibilidad" value="miercoles_tarde" aria-label="Miércoles tarde"><span>Tarde</span></label></div><div class="dia"><b>Jueves</b><label class="op"><input type="checkbox" name="disponibilidad" value="jueves_manana" aria-label="Jueves mañana"><span>Mañana</span></label><label class="op"><input type="checkbox" name="disponibilidad" value="jueves_tarde" aria-label="Jueves tarde"><span>Tarde</span></label></div><div class="dia"><b>Viernes</b><label class="op"><input type="checkbox" name="disponibilidad" value="viernes_manana" aria-label="Viernes mañana"><span>Mañana</span></label><label class="op"><input type="checkbox" name="disponibilidad" value="viernes_tarde" aria-label="Viernes tarde"><span>Tarde</span></label></div><div class="dia"><b>Sábado</b><label class="op"><input type="checkbox" name="disponibilidad" value="sabado_manana" aria-label="Sábado mañana"><span>Mañana</span></label><label class="op"><input type="checkbox" name="disponibilidad" value="sabado_tarde" aria-label="Sábado tarde"><span>Tarde</span></label></div></div>
+    </fieldset>
+    <fieldset class="q" data-k="inicio">
+      <legend class="ql"><b class="n">5</b>¿Cuándo podrías empezar?</legend>
+      <div class="ops"><label class="op"><input type="radio" name="inicio" value="inmediato"><span>Ya mismo</span></label><label class="op"><input type="radio" name="inicio" value="2_semanas"><span>En 2 semanas</span></label><label class="op"><input type="radio" name="inicio" value="1_mes"><span>En un mes o más</span></label></div>
+    </fieldset>
+    <fieldset class="q" data-k="tratamientos">
+      <legend class="ql"><b class="n">6</b>¿Qué tratamientos hacés?</legend>
       <span class="ayuda">Podés marcar más de uno.</span>
-      <div class="ops"><label class="op"><input type="checkbox" name="trabajos" value="acrilicas"><span>Prótesis acrílicas</span></label><label class="op"><input type="checkbox" name="trabajos" value="flexibles"><span>Prótesis flexibles</span></label><label class="op"><input type="checkbox" name="trabajos" value="reparaciones"><span>Reparaciones y rebasados</span></label><label class="op"><input type="checkbox" name="trabajos" value="placas"><span>Placas (relajación o contención)</span></label><label class="op"><input type="checkbox" name="trabajos" value="otros"><span>Otros</span></label></div>
+      <div class="ops"><label class="op"><input type="checkbox" name="tratamientos" value="general"><span>Odontología general (arreglos y limpiezas)</span></label><label class="op"><input type="checkbox" name="tratamientos" value="protesis"><span>Prótesis</span></label><label class="op"><input type="checkbox" name="tratamientos" value="ortodoncia"><span>Ortodoncia</span></label><label class="op"><input type="checkbox" name="tratamientos" value="endodoncia"><span>Conductos</span></label><label class="op"><input type="checkbox" name="tratamientos" value="extracciones"><span>Extracciones</span></label><label class="op"><input type="checkbox" name="tratamientos" value="cirugia"><span>Cirugía e implantes</span></label></div>
     </fieldset>
-    <fieldset class="q" data-k="precio">
-      <legend class="ql"><b class="n">2</b>¿Cuánto pagás hoy por una completa acrílica?</legend>
-      <span class="ayuda">Lo que te cobra el laboratorio, aproximado.</span>
-      <div class="ops"><label class="op"><input type="radio" name="precio" value="menos_80"><span>Menos de $80.000</span></label><label class="op"><input type="radio" name="precio" value="80_110"><span>$80.000 a $110.000</span></label><label class="op"><input type="radio" name="precio" value="110_140"><span>$110.000 a $140.000</span></label><label class="op"><input type="radio" name="precio" value="140_180"><span>$140.000 a $180.000</span></label><label class="op"><input type="radio" name="precio" value="mas_180"><span>Más de $180.000</span></label></div>
+    <fieldset class="q" data-k="seguro">
+      <legend class="ql"><b class="n">7</b>¿Tenés seguro de mala praxis vigente?</legend>
+      <div class="ops"><label class="op"><input type="radio" name="seguro" value="si"><span>Sí</span></label><label class="op"><input type="radio" name="seguro" value="no"><span>No</span></label></div>
     </fieldset>
-    <fieldset class="q" data-k="cantidad">
-      <legend class="ql"><b class="n">3</b>¿Cuántos trabajos mandás por mes?</legend>
-      
-      <div class="ops"><label class="op"><input type="radio" name="cantidad" value="1_3"><span>1 a 3</span></label><label class="op"><input type="radio" name="cantidad" value="4_8"><span>4 a 8</span></label><label class="op"><input type="radio" name="cantidad" value="9_15"><span>9 a 15</span></label><label class="op"><input type="radio" name="cantidad" value="mas_15"><span>Más de 15</span></label></div>
+    <fieldset class="q" data-k="monotributo">
+      <legend class="ql"><b class="n">8</b>¿Tenés monotributo?</legend>
+      <div class="ops"><label class="op"><input type="radio" name="monotributo" value="si"><span>Sí, facturo</span></label><label class="op"><input type="radio" name="monotributo" value="puede_alta"><span>No, pero puedo darme de alta</span></label><label class="op"><input type="radio" name="monotributo" value="no"><span>No</span></label></div>
     </fieldset>
-    <fieldset class="q" data-k="molestia">
-      <legend class="ql"><b class="n">4</b>¿Qué es lo que más te molesta de tu laboratorio?</legend>
-      
-      <div class="ops"><label class="op"><input type="radio" name="molestia" value="demoras"><span>Las demoras</span></label><label class="op"><input type="radio" name="molestia" value="calidad"><span>La calidad, que varía</span></label><label class="op"><input type="radio" name="molestia" value="comunicacion"><span>No saber en qué está el trabajo</span></label><label class="op"><input type="radio" name="molestia" value="precio"><span>El precio</span></label><label class="op"><input type="radio" name="molestia" value="nada"><span>Nada, estoy conforme</span></label></div>
+    <fieldset class="q" data-k="datos">
+      <legend class="ql"><b class="n">9</b>Tus datos</legend>
+      <label class="campo">Nombre y apellido<input name="nombre" type="text" autocomplete="name" maxlength="120"></label><label class="campo">Edad<input name="edad" type="text" inputmode="numeric" maxlength="2"></label><label class="campo">Número de matrícula<input name="matricula_numero" type="text" maxlength="40"></label><label class="campo">Año en que te recibiste<input name="anio_recibido" type="text" inputmode="numeric" maxlength="4" placeholder="Ej. 2019"></label><label class="campo">WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Ej. 381 555 5555"></label>
     </fieldset>
-    <fieldset class="q" data-k="probaria">
-      <legend class="ql"><b class="n">5</b>¿Probarías un laboratorio con entrega en fecha y seguimiento de cada pedido?</legend>
-      
-      <div class="ops"><label class="op"><input type="radio" name="probaria" value="si"><span>Sí</span></label><label class="op"><input type="radio" name="probaria" value="tal_vez"><span>Tal vez</span></label><label class="op"><input type="radio" name="probaria" value="no"><span>No</span></label></div>
-    </fieldset>
-    <div class="q contacto" id="contacto">
-      <span class="ql" style="float:none"><b class="n">+</b>¿Te avisamos cuando arranquemos?</span>
-      <span class="ayuda">Opcional. Dejanos tu WhatsApp y te escribimos nosotros.</span>
-      <input type="text" name="nombre" placeholder="Nombre y apellido" autocomplete="name" maxlength="120">
-      <input type="tel" name="whatsapp" placeholder="WhatsApp (ej. 381 555 5555)" autocomplete="tel" inputmode="tel" maxlength="30">
-    </div>
+    <label class="consent"><input id="consentimiento" type="checkbox"><span>Acepto que Soluciones Dentales ARF guarde estos datos solo para evaluar mi postulación y contactarme (Ley 25.326). Puedo pedir que los borren cuando quiera.</span></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="err" id="err" role="alert"></div>
-    <button class="btn btn-main enviar" id="btn" type="submit">Enviar respuestas</button>
-    <p class="legal">Usamos tus respuestas solo para diseñar este servicio. No compartimos tus datos.</p>
+    <button class="btn btn-main enviar" id="btn" type="submit">Enviar postulación</button>
   </form>
 
   <section class="gracias" id="gracias" aria-live="polite">
-    <h2>¡Gracias!</h2>
-    <p id="gracias-t">Tus respuestas nos ayudan un montón.</p>
+    <h2>¡Gracias por postularte!</h2>
+    <p>Recibimos tus datos. Si tu perfil encaja, te escribimos por WhatsApp.</p>
   </section>
 </main>
 
 <script>
 (function(){
   var f=document.getElementById('f'),err=document.getElementById('err'),btn=document.getElementById('btn'),
-      contacto=document.getElementById('contacto'),CLAVES=['trabajos','precio','cantidad','molestia','probaria'];
+      sin=document.getElementById('q-sin'),
+      VARIAS=['disponibilidad','tratamientos'],
+      OPC=['trabaja','sin_atender','donde_atiende','dias_atiende','disponibilidad','inicio','tratamientos','seguro','monotributo'],
+      CAMPOS=['nombre','edad','matricula_numero','anio_recibido','whatsapp'],
+      GENERICO='No pudimos enviar tu postulación. Probá de nuevo.';
   function val(k){
     var m=[].slice.call(f.querySelectorAll('input[name="'+k+'"]:checked')).map(function(i){return i.value});
-    return k==='trabajos'?m:(m[0]||'');
+    return VARIAS.indexOf(k)>=0?m:(m[0]||'');
   }
+  function error(t,q){err.textContent=t;err.classList.add('on');if(q)q.scrollIntoView({behavior:'smooth',block:'center'});}
+  function limpiar(e){var q=e.target.closest('.q');if(q)q.classList.remove('falta');err.classList.remove('on');}
+  f.addEventListener('input',limpiar);
   f.addEventListener('change',function(e){
-    var q=e.target.closest('.q'); if(q) q.classList.remove('falta');
-    if(e.target.name==='probaria') contacto.classList.toggle('on',e.target.value!=='no');
+    limpiar(e);
+    if(e.target.name==='trabaja') sin.classList.toggle('oculto',e.target.value!=='no');
   });
   f.addEventListener('submit',function(e){
     e.preventDefault(); err.classList.remove('on');
     var d={},falta=null;
-    CLAVES.forEach(function(k){
+    OPC.forEach(function(k){
       d[k]=val(k);
-      var q=f.querySelector('.q[data-k="'+k+'"]'),vacio=!d[k]||!d[k].length;
+      var q=f.querySelector('.q[data-k="'+k+'"]');
+      if(k==='sin_atender'&&d.trabaja!=='no'){d[k]='';q.classList.remove('falta');return;}
+      var vacio=!d[k].length;
       q.classList.toggle('falta',vacio); if(vacio&&!falta) falta=q;
     });
-    if(falta){err.textContent='Te falta contestar una pregunta.';err.classList.add('on');falta.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    var conContacto=d.probaria!=='no';
-    d.nombre=conContacto?f.nombre.value.trim():''; d.whatsapp=conContacto?f.whatsapp.value.trim():''; d.website=f.website.value;
+    if(falta) return error('Te falta contestar una pregunta.',falta);
+    var qd=f.querySelector('.q[data-k="datos"]'),vacio=false;
+    CAMPOS.forEach(function(k){d[k]=f.elements[k].value.trim(); if(!d[k]) vacio=true;});
+    qd.classList.toggle('falta',vacio);
+    if(vacio) return error('Completá todos tus datos.',qd);
+    if(!document.getElementById('consentimiento').checked) return error('Para enviar tenés que aceptar el uso de tus datos.');
+    d.consentimiento=true;
+    var fd=new FormData();
+    fd.append('datos',JSON.stringify(d)); fd.append('puesto','odontologo'); fd.append('website',f.elements.website.value);
     btn.disabled=true; btn.textContent='Enviando…';
-    fetch('/api/public/encuesta-odontologos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    fetch('/api/public/postulaciones',{method:'POST',body:fd})
     .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
     .then(function(x){
-      if(!x.ok) throw new Error((x.j&&x.j.detail)||'No pudimos enviar tus respuestas. Probá de nuevo.');
-      if(window.fbq) fbq('trackCustom','EncuestaOdontologo',{dejo_contacto:!!d.whatsapp});
+      if(!x.ok) throw new Error(typeof x.j.detail==='string'?x.j.detail:GENERICO);
+      if(window.fbq) fbq('trackCustom','PostulacionOdontologo');
       f.style.display='none';
-      if(d.whatsapp) document.getElementById('gracias-t').textContent='Recibimos tus respuestas. Te escribimos por WhatsApp cuando arranquemos.';
       var g=document.getElementById('gracias'); g.style.display='block'; g.scrollIntoView({behavior:'smooth',block:'center'});
     })
-    .catch(function(e2){err.textContent=typeof e2.message==='string'&&e2.message.length<200?e2.message:'No pudimos enviar tus respuestas. Probá de nuevo.';err.classList.add('on');btn.disabled=false;btn.textContent='Enviar respuestas';});
+    .catch(function(x){error(x instanceof TypeError?GENERICO:x.message);btn.disabled=false;btn.textContent='Enviar postulación';});
   });
 })();
 </script>
