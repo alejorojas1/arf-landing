@@ -53,6 +53,7 @@ jobs:
             for p in protesis turno ortodoncia odontologos; do
               curl -s --max-time 15 "https://www.solucionesdentalesarf.com/$p/" | cmp -s - "web/$p/index.html" || ok=false
             done
+            curl -s --max-time 15 "https://www.solucionesdentalesarf.com/version.txt" | cmp -s - web/version.txt || ok=false
             if [ "$ok" = true ]; then echo "Publicada (intento $i)."; exit 0; fi
           done
           echo "::error::La web publicada no coincide con main. Revisar el servicio de la web en EasyPanel."
