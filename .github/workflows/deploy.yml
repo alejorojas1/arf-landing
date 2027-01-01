@@ -1,0 +1,59 @@
+name: Publicar la web
+
+# Cada cambio que llega a main se publica solo en EasyPanel (Alejo, 1/1/2027).
+# La direccion de implementacion trae una clave: vive en el secreto
+# EASYPANEL_DEPLOY_URL del repo (la carga Alejo), nunca en el codigo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-web
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pedirle a EasyPanel que implemente
+        id: trigger
+        env:
+          EASYPANEL_DEPLOY_URL: ${{ secrets.EASYPANEL_DEPLOY_URL }}
+        run: |
+          if [ -z "$EASYPANEL_DEPLOY_URL" ]; then
+            echo "::warning::Falta el secreto EASYPANEL_DEPLOY_URL: no se publico nada."
+            echo "sent=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST --max-time 60 "$EASYPANEL_DEPLOY_URL" || true)
+          if [ "${code:0:1}" != "2" ]; then
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$EASYPANEL_DEPLOY_URL" || true)
+          fi
+          echo "EasyPanel respondio: $code"
+          if [ "${code:0:1}" != "2" ]; then
+            echo "::error::EasyPanel no acepto el pedido (respuesta $code)."
+            exit 1
+          fi
+          echo "sent=true" >> "$GITHUB_OUTPUT"
+
+      - name: Comprobar que la web publicada es la de este cambio
+        if: steps.trigger.outputs.sent == 'true'
+        run: |
+          for i in $(seq 1 24); do
+            sleep 15
+            ok=true
+            for p in protesis turno ortodoncia odontologos; do
+              curl -s --max-time 15 "https://www.solucionesdentalesarf.com/$p/" | cmp -s - "web/$p/index.html" || ok=false
+            done
+            if [ "$ok" = true ]; then echo "Publicada (intento $i)."; exit 0; fi
+          done
+          echo "::error::La web publicada no coincide con main. Revisar el servicio de la web en EasyPanel."
+          exit 1
